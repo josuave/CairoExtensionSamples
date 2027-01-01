@@ -62,6 +62,14 @@ Contoso.MyExtension-net6.0-windows.zip
   - For a common library, use one that Cairo provides, or merge the library into your own .dll.
   - For code that your extensions share, compile it into each of them.
 
+To merge a library, set `CopyLocalLockFileAssemblies` to `true` in your project, build it, and then run [ILRepack](https://www.nuget.org/packages/ILRepack) for each target framework. For example, with the 64-bit version of Cairo installed:
+
+```
+ILRepack.exe /internalize /lib:bin\Release\net6.0-windows "/lib:C:\Program Files\Cairo Shell" /out:merged\net6.0-windows\Contoso.MyExtension.dll bin\Release\net6.0-windows\Contoso.MyExtension.dll bin\Release\net6.0-windows\YamlDotNet.dll
+```
+
+For `net480`, leave out Cairo's folder. Package only the merged .dll. The release workflow below doesn't merge libraries, so add this step to it if you need it.
+
 ## Publish
 
 Attach the .zip files to a GitHub release:
