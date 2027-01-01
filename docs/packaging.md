@@ -56,9 +56,11 @@ Contoso.MyExtension-net6.0-windows.zip
 
 - Use an assembly name that is unique to your extension, and keep it the same in every release.
 - Don't put a version number or anything else in the file name.
-- Include your .dll and any dependencies that Cairo doesn't include.
+- Include every .dll that your extension needs, except the ones that Cairo provides. Cairo's own copies are always used, so don't rely on a newer version of them.
 - Put all files at the top level of the .zip, not in folders.
-- If you have several extensions, don't include the same .dll in more than one of them.
+- Don't include a .dll that another extension might also include. All extensions are installed to the same folder, so a user can't install two that have a .dll with the same name, even if the files are identical.
+  - For a common library, use one that Cairo provides, or merge the library into your own .dll.
+  - For code that your extensions share, compile it into each of them.
 
 ## Publish
 
